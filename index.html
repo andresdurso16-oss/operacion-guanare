@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operación Guanare</title>
+<meta name="claude:search" content="Competencia de acertijos en el teléfono para jóvenes misioneros: cinco rutas con distinto orden y distintas respuestas, con cifrado César, cuadro de Polibio, un problema de lógica, un acróstico bíblico y un cálculo con la historia de la Virgen de Coromoto. Cronómetro, penalización por error y por pista. Estilo crema, blanco y rojo vino, tipo escape room o búsqueda del tesoro.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--rojo:#91152B;--negro:#231F20;--g11:#474B50;--g8:#6D6E71;--g2:#E6E7E8;--crema:#FAF6EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--crema);color:var(--g11);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:var(--rojo);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
+header .marca{font-weight:700;font-size:11px;letter-spacing:1.5px;white-space:nowrap}
+.reloj{font:700 18px "JetBrains Mono",monospace;background:rgba(0,0,0,.22);padding:4px 10px}
+main{max-width:600px;margin:0 auto;padding:22px 16px 48px}
+.ceja{font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--g8);padding-left:12px;border-left:5px solid var(--rojo);margin:0 0 10px}
+h1{color:var(--negro);font-size:38px;line-height:1.05;font-weight:700;letter-spacing:-1px;margin:0 0 16px}
+h2{color:var(--negro);font-size:30px;line-height:1.08;font-weight:700;letter-spacing:-.5px;margin:0 0 14px}
+h3{color:var(--negro);font-size:17px;margin:0 0 8px}
+p{margin:0 0 12px}
+b{color:var(--negro)}
+.card{background:#fff;border-left:6px solid var(--rojo);padding:16px 16px 18px;margin-bottom:14px}
+.card.gris{border-left-color:var(--g8)}
+.mono{font:700 18px/1.7 "JetBrains Mono",monospace;letter-spacing:2px;color:var(--negro);background:var(--g2);padding:12px 14px;word-break:break-word;margin:0 0 12px}
+.texto{font-size:15px;line-height:1.6;color:var(--negro);background:var(--g2);padding:12px 14px;margin:0 0 12px}
+.abc{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;font:700 12px "JetBrains Mono",monospace;text-align:center;margin-bottom:12px;color:var(--negro)}
+.abc span{background:var(--g2);padding:4px 0}
+table.pol{border-collapse:collapse;margin:0 auto 12px;font:700 17px "JetBrains Mono",monospace;color:var(--negro)}
+table.pol td,table.pol th{width:44px;height:40px;text-align:center;border:1px solid #c9cacc;background:#fff}
+table.pol th{background:var(--rojo);color:#fff}
+table.pol th:first-child{background:transparent;border:0}
+ol.cl,ul.cl{padding-left:22px;margin:0 0 12px}ol.cl li,ul.cl li{margin-bottom:8px}
+ol.pasos{padding-left:20px;margin:0 0 4px}ol.pasos li{margin-bottom:6px}
+.ej{font-size:14px;color:var(--g8);margin:0}
+.ej b{color:var(--g11)}
+.preg{font-weight:700;font-size:18px;color:var(--rojo);margin-bottom:10px}
+input{width:100%;font:inherit;font-size:18px;padding:14px;border:2px solid #c9cacc;background:#fff;color:var(--negro);outline:none;text-transform:uppercase;border-radius:0}
+input:focus{border-color:var(--rojo)}
+button{font:inherit;font-weight:700;font-size:17px;min-height:52px;padding:12px 18px;border:0;border-radius:0;background:var(--rojo);color:#fff;cursor:pointer;width:100%;margin-top:10px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.sec{background:#fff;color:var(--negro);border:2px solid var(--negro)}
+button:focus-visible{outline:3px solid var(--negro);outline-offset:2px}
+.rutas{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.rutas button{margin:0;font-size:24px;background:#fff;color:var(--negro);border:2px solid var(--negro)}
+.rutas button.sel{background:var(--rojo);color:#fff;border-color:var(--rojo)}
+.msg{min-height:24px;margin-top:10px;font-weight:700}
+.msg.mal{color:var(--rojo)}.msg.bien{color:#1d6b3a}
+.pista{background:var(--crema);border-left:4px solid var(--rojo);padding:10px 12px;margin-top:10px;color:var(--negro)}
+.barra{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 18px}
+.barra i{height:8px;background:var(--g2)}
+.barra i.ok{background:var(--rojo)}
+.fin{text-align:center}
+.fin .t{font:700 64px "JetBrains Mono",monospace;color:var(--rojo);margin:6px 0}
+.res{font:500 15px "JetBrains Mono",monospace;color:var(--negro)}
+.chico{font-size:14px;color:var(--g8)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><span class="marca">JUVENTUD MISIONERA MASCULINA</span><span class="reloj" id="reloj" hidden>00:00</span></header>
+<main>
+<div id="app"></div>
+</main>
+<script>
+{
+const ESPERA = 20, CASTIGO = 120, CLAVE = "opguanare-v2";
+const AB = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const POL = "ABCDEFGHIKLMNOPQRSTUVWXYZ";
+const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const cesar = (t, k) => t.split("").map(c => AB.includes(c) ? AB[(AB.indexOf(c) + k) % 26] : c).join("");
+const polibio = t => t.split(" ").map(w => w.split("").map(c => { const i = POL.indexOf(c === "J" ? "I" : c); return `${i % 5 + 1}${Math.floor(i / 5) + 1}`; }).join(" ")).join("  /  ");
+const mm = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+/* ---------- Las 5 estaciones. Cada una tiene 5 variantes: una por ruta. ---------- */
+const CIFRA = {
+  k: [12, 7, 10, 4, 3],
+  pista: ["cuántos apóstoles eligió Jesús", "cuántos sacramentos tiene la Iglesia", "cuántos mandamientos recibió Moisés", "cuántos evangelios hay", "al cuántos días resucitó Jesús"],
+  w: ["CACIQUE", "GUANARE", "PORTUGUESA", "RELIQUIA", "BASILICA"]
+};
+const LOGICA_P = ["¿Quién dirige el Rosario?", "¿Quién hace el visiteo?", "¿Quién prepara la formación?", "¿Quién se encarga de los niños?", "¿En qué año llegó a las misiones el que prepara la formación?"];
+const LOGICA_R = ["DANIEL", "MATEO", "SAMUEL", "JAVIER", "2025"];
+const ACRO = [
+  { w: "SANTO", c: ["Rey sabio, hijo de David", "Hermano de Moisés, primer sumo sacerdote", "Construyó el arca", "Apóstol que no creyó hasta tocar las llagas", "Regalo de los magos, además del incienso y la mirra"] },
+  { w: "MISION", c: ["Sacó al pueblo de Israel de Egipto", "Profeta que anunció: «la virgen concebirá y dará a luz un hijo»", "Monte donde Moisés recibió las tablas de la Ley", "Hijo de Abraham que casi fue sacrificado", "Monte donde Jesús oró la noche antes de su Pasión (monte de los…)", "Pueblo donde vivía María cuando la visitó el ángel"] },
+  { w: "CRISTO", c: ["Pueblo de la boda donde Jesús convirtió el agua en vino", "Mujer moabita, bisabuela del rey David", "Profeta que anunció: «la virgen concebirá y dará a luz un hijo»", "Rey sabio, hijo de David", "Apóstol que no creyó hasta tocar las llagas", "Monte donde Jesús oró la noche antes de su Pasión (monte de los…)"] },
+  { w: "BELEN", c: ["Ciego de Jericó que gritaba «Hijo de David, ten compasión de mí»", "Aldea hacia la que iban dos discípulos cuando Jesús resucitado caminó con ellos", "Amigo de Jesús al que resucitó en Betania", "Primer mártir cristiano, apedreado en Jerusalén", "Construyó el arca"] },
+  { w: "GLORIA", c: ["Ángel que le anunció a María", "Evangelista que era médico", "Regalo de los magos, además del incienso y la mirra", "Carta de san Pablo a los cristianos de la capital del Imperio", "Hijo de Abraham que casi fue sacrificado", "Hermano de Moisés, primer sumo sacerdote"] }
+];
+const CORO_P = [
+  "(Años entre la aparición en la choza y la coronación) + (día de la aparición en la choza)",
+  "(Años entre la declaración como Patrona y la visita del Papa) × (día de la aparición en la choza)",
+  "(Día + mes de la aparición en la choza) × (años entre la declaración como Patrona y la coronación)",
+  "(Años entre la aparición en la choza y la visita del Papa) − (años entre la declaración como Patrona y la coronación)",
+  "(Mes de la aparición en la choza) × (años entre la coronación y la visita del Papa)"
+];
+const CORO_R = ["308", "416", "136", "336", "396"];
+const POLI = ["COHERENCIA", "SOLDADO", "PARROCO", "ADVIENTO", "EUCARISTIA"];
+
+const mezclar = (a, semilla) => { const b = a.slice(); let s = semilla * 9301 + 49297; for (let i = b.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+const EST = [
+  {
+    t: "El mensaje cifrado",
+    html: r => `<div class="card gris"><h3>Cómo funciona</h3><ol class="pasos">
+      <li>Cada letra del mensaje se cambió por la que está <b>N puestos más adelante</b> en el abecedario. Después de la Z se vuelve a la A.</li>
+      <li>Para descifrarlo, <b>retrocede N puestos</b> cada letra.</li>
+      <li>Tu N es la respuesta a esta pregunta: <b>¿${CIFRA.pista[r]}?</b></li></ol>
+      <p class="ej">Ejemplo con N = 2: el mensaje <b>RCB</b> se descifra retrocediendo 2 puestos cada letra (R→P, C→A, B→Z): <b>PAZ</b>.</p></div>
+      <p class="preg">Mensaje cifrado</p>
+      <p class="mono">${cesar("LA RESPUESTA ES " + CIFRA.w[r], CIFRA.k[r])}</p>
+      <div class="abc">${AB.split("").map(c => `<span>${c}</span>`).join("")}</div>
+      <p class="preg">Escribe la última palabra del mensaje descifrado.</p>`,
+    ok: r => [CIFRA.w[r]],
+    pista: r => `N = ${CIFRA.k[r]}. La primera palabra del mensaje es «LA».`
+  },
+  {
+    t: "El equipo del pueblo",
+    html: r => `<div class="card gris"><h3>Cómo funciona</h3><ol class="pasos">
+      <li>Lee las 6 pistas.</li><li>Cada misionero tiene <b>una sola</b> tarea y <b>un solo</b> año, y no se repiten.</li><li>Ve descartando hasta saber la tarea y el año de cada uno.</li></ol>
+      <p class="ej">Consejo: haz en papel una tabla con los 4 nombres y ve marcando lo que ya sabes.</p></div>
+      <p>Cuatro misioneros de un mismo equipo: <b>Daniel, Javier, Mateo y Samuel</b>. Cada uno tiene una tarea distinta (visiteo, los niños, preparar la formación, dirigir el Rosario) y llegó a las misiones en un año distinto (2023, 2024, 2025 o 2026).</p>
+      <ol class="cl">
+        <li>El que llegó en 2026 se encarga de los niños.</li>
+        <li>Mateo es el que más tiempo lleva misionando.</li>
+        <li>Samuel no dirige el Rosario y llegó exactamente un año después que Daniel.</li>
+        <li>Daniel llegó antes que Javier.</li>
+        <li>El que hace el visiteo llegó antes que el que dirige el Rosario.</li>
+        <li>Javier no prepara la formación.</li>
+      </ol>
+      <p class="preg">${LOGICA_P[r]}</p>`,
+    ok: r => [LOGICA_R[r]],
+    pista: () => "Mateo llegó en 2023. Daniel y Samuel son años seguidos, y Daniel llegó antes que Javier: eso deja una sola opción para los años."
+  },
+  {
+    t: "Las iniciales",
+    html: r => `<div class="card gris"><h3>Cómo funciona</h3><ol class="pasos">
+      <li>Cada pista es un personaje, un lugar o una cosa de la Biblia. Respóndela con <b>una palabra</b>.</li>
+      <li>Toma <b>la primera letra</b> de cada respuesta.</li>
+      <li>Esas letras están desordenadas. <b>Ordénalas</b> hasta formar una palabra.</li></ol>
+      <p class="ej">Ejemplo: Zaqueo, Pedro, Adán → Z, P, A → <b>PAZ</b>.</p></div>
+      <p class="preg">Las pistas</p>
+      <ul class="cl">${mezclar(ACRO[r].c, r + 3).map(c => `<li>${c}</li>`).join("")}</ul>
+      <p class="preg">¿Qué palabra forman las iniciales?</p>`,
+    ok: r => [ACRO[r].w],
+    pista: r => `La palabra tiene ${ACRO[r].w.length} letras y empieza por ${ACRO[r].w[0]}.`
+  },
+  {
+    t: "El acta de Guanare",
+    html: r => `<div class="card gris"><h3>Cómo funciona</h3><ol class="pasos">
+      <li>Lee el texto: ahí están todas las fechas.</li><li>Saca los números que pide la operación y resuélvela.</li><li>Escribe <b>solo el resultado final</b>.</li></ol>
+      <p class="ej">Ejemplo: «años entre la aparición en la choza y la declaración como Patrona» = 1944 − 1652 = <b>292</b>.</p></div>
+      <p class="texto">En 1652 la Virgen se le aparece al cacique Coromoto, de los indios cospes, y le pide que vaya donde los blancos para que le echen agua en la cabeza. Él obedece un tiempo y luego huye a la selva. El 8 de septiembre de ese año ella se le aparece dentro de su choza; él intenta agarrarla y en su mano queda una imagen diminuta. Una culebra lo muerde y, antes de morir, pide el bautismo. En 1944 Pío XII la declara Patrona de Venezuela; en 1952 es coronada, y en 1996 san Juan Pablo II visita Guanare.</p>
+      <p class="preg">Resuelve: ${CORO_P[r]}</p><p class="chico">El mes va como número (enero = 1, febrero = 2…).</p>`,
+    ok: r => [CORO_R[r]],
+    pista: () => "Saca primero cada número por separado (los años que pasaron, el día y el mes) y opera al final."
+  },
+  {
+    t: "El cuadro",
+    html: r => `<div class="card gris"><h3>Cómo funciona</h3><ol class="pasos">
+      <li>Cada letra del mensaje está escrita con <b>dos números</b> del cuadro: uno es la <b>fila</b> y el otro, la <b>columna</b>.</li>
+      <li>Tienes que descubrir cuál de los dos va primero.</li>
+      <li>Las palabras están separadas con «/». La I y la J comparten casilla.</li></ol></div>
+      <table class="pol"><tr><th></th>${[1, 2, 3, 4, 5].map(n => `<th>${n}</th>`).join("")}</tr>${[0, 1, 2, 3, 4].map(f => `<tr><th>${f + 1}</th>${[0, 1, 2, 3, 4].map(c => `<td>${POL[f * 5 + c] === "I" ? "I/J" : POL[f * 5 + c]}</td>`).join("")}</tr>`).join("")}</table>
+      <p class="mono">${polibio("LA CLAVE ES " + POLI[r])}</p>
+      <p class="preg">Escribe la última palabra del mensaje.</p>`,
+    ok: r => [POLI[r]],
+    pista: () => "El primer número es la columna y el segundo, la fila. Ejemplo: 13 = columna 1, fila 3 = L."
+  }
+];
+
+/* ---------- Estado ---------- */
+let st = null;
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(st)); } catch (e) {} };
+try { st = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) {}
+const app = document.getElementById("app"), reloj = document.getElementById("reloj");
+const orden = r => [0, 1, 2, 3, 4].map(i => (i + r) % 5);
+const tiempo = () => ((st.fin || Date.now()) - st.inicio) / 1000 + st.pistas * CASTIGO;
+setInterval(() => { if (st && st.inicio) reloj.textContent = mm(tiempo()); }, 500);
+
+function decir(t, bien) { const m = document.getElementById("msg"); m.textContent = t; m.className = "msg " + (bien ? "bien" : "mal"); }
+
+function reglas() {
+  reloj.hidden = true;
+  let elegida = null;
+  app.innerHTML = `<p class="ceja">Misiones de Adviento 2026 · Dinámica</p><h1>Operación Guanare</h1>
+  <div class="card"><h3>Reglas</h3><ol class="pasos">
+  <li>Son <b>5 acertijos</b> seguidos. Cada uno explica cómo se resuelve.</li>
+  <li>Cada ruta tiene otro orden y otras respuestas: copiar no sirve.</li>
+  <li>Si te equivocas, esperas <b>${ESPERA} segundos</b> para volver a responder.</li>
+  <li>Cada pista suma <b>2 minutos</b> a tu tiempo.</li>
+  <li>Gana el primero que termine. El cronómetro arranca cuando tocas «Empezar».</li></ol>
+  <p class="ej">Ten a mano papel y lápiz.</p></div>
+  <div class="card"><p class="preg">Elige la ruta que te tocó</p><div class="rutas">${[1, 2, 3, 4, 5].map(n => `<button data-r="${n - 1}">${n}</button>`).join("")}</div>
+  <button id="go" disabled>Empezar</button></div>`;
+  document.querySelectorAll(".rutas button").forEach(b => b.onclick = () => {
+    elegida = +b.dataset.r; document.querySelectorAll(".rutas button").forEach(x => x.classList.toggle("sel", x === b));
+    document.getElementById("go").disabled = false;
+  });
+  document.getElementById("go").onclick = () => { st = { ruta: elegida, paso: 0, pistas: 0, inicio: Date.now(), fin: null, vista: [] }; guardar(); estacion(); };
+}
+
+function estacion() {
+  if (st.paso >= 5) return final();
+  reloj.hidden = false;
+  const r = st.ruta, e = EST[orden(r)[st.paso]];
+  const usada = st.vista.includes(st.paso);
+  app.innerHTML = `<p class="ceja">Ruta ${r + 1} · Acertijo ${st.paso + 1} de 5</p>
+  <div class="barra">${[0, 1, 2, 3, 4].map(i => `<i class="${i < st.paso ? "ok" : ""}"></i>`).join("")}</div>
+  <h2>${e.t}</h2><div>${e.html(r)}
+  <input id="r" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Tu respuesta">
+  <button id="ok">Responder</button>
+  <button class="sec" id="pi">${usada ? "Pista usada" : "Pedir pista (+2 min)"}</button>
+  <div id="pt">${usada ? `<div class="pista">${e.pista(r)}</div>` : ""}</div>
+  <div class="msg" id="msg" role="status"></div></div>`;
+  const inp = document.getElementById("r"), ok = document.getElementById("ok"), pi = document.getElementById("pi");
+  pi.disabled = usada;
+  pi.onclick = () => { st.pistas++; st.vista.push(st.paso); guardar(); pi.disabled = true; pi.textContent = "Pista usada"; document.getElementById("pt").innerHTML = `<div class="pista">${e.pista(r)}</div>`; };
+  const responder = () => {
+    if (ok.disabled) return;
+    const v = norm(inp.value); if (!v) return decir("Escribe una respuesta.");
+    if (e.ok(r).map(norm).includes(v)) { st.paso++; guardar(); decir("Correcto.", true); ok.disabled = true; setTimeout(estacion, 700); return; }
+    let s = ESPERA; ok.disabled = true; inp.disabled = true;
+    const tic = () => { if (s <= 0) { ok.disabled = false; inp.disabled = false; ok.textContent = "Responder"; decir(""); inp.focus(); return; } ok.textContent = `Espera ${s} s`; decir("Incorrecto."); s--; setTimeout(tic, 1000); };
+    tic();
+  };
+  ok.onclick = responder;
+  inp.onkeydown = ev => { if (ev.key === "Enter") responder(); };
+}
+
+function final() {
+  if (!st.fin) { st.fin = Date.now(); guardar(); }
+  reloj.hidden = true;
+  const r = st.ruta;
+  app.innerHTML = `<div class="fin"><h1>Ruta ${r + 1} terminada</h1><div class="t">${mm(tiempo())}</div>
+  <p>${st.pistas ? `Incluye ${st.pistas} pista${st.pistas > 1 ? "s" : ""} (+${st.pistas * 2} min).` : "Sin pistas."}</p>
+  <p><b>Levanta la mano y muéstrale esta pantalla a Tony.</b></p></div>
+  <div class="card res">${orden(r).map((i, n) => `${n + 1}. ${EST[i].t}: ${EST[i].ok(r)[0]}`).join("<br>")}</div>
+  <button class="sec" id="otra">Empezar de nuevo</button>`;
+  const b = document.getElementById("otra"); let armado = false;
+  b.onclick = () => { if (!armado) { armado = true; b.textContent = "Toca otra vez para borrar tu tiempo"; return; } try { localStorage.removeItem(CLAVE); } catch (e) {} st = null; reglas(); };
+}
+
+st && st.inicio ? estacion() : reglas();
+}
+</script>
+</body>
+</html>
