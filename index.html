@@ -88,13 +88,13 @@ const ACRO = [
   { w: "GLORIA", c: ["Ángel que le anunció a María", "Evangelista que era médico", "Regalo de los magos, además del incienso y la mirra", "Carta de san Pablo a los cristianos de la capital del Imperio", "Hijo de Abraham que casi fue sacrificado", "Hermano de Moisés, primer sumo sacerdote"] }
 ];
 const CORO_P = [
-  "(Años entre la aparición en la choza y la coronación) + (día de la aparición en la choza)",
-  "(Años entre la declaración como Patrona y la visita del Papa) × (día de la aparición en la choza)",
-  "(Día + mes de la aparición en la choza) × (años entre la declaración como Patrona y la coronación)",
-  "(Años entre la aparición en la choza y la visita del Papa) − (años entre la declaración como Patrona y la coronación)",
-  "(Mes de la aparición en la choza) × (años entre la coronación y la visita del Papa)"
+  "¿Cuántos años pasaron entre la aparición en la choza y la coronación?",
+  "¿Cuántos años pasaron entre la declaración como Patrona y la visita del Papa?",
+  "¿Cuántos años pasaron entre la aparición en la choza y la declaración como Patrona?",
+  "¿Cuántos años pasaron entre la aparición en la choza y la visita del Papa?",
+  "¿Cuántos años pasaron entre la coronación y la visita del Papa?"
 ];
-const CORO_R = ["308", "416", "136", "336", "396"];
+const CORO_R = ["300", "52", "292", "344", "44"];
 const POLI = ["COHERENCIA", "SOLDADO", "PARROCO", "ADVIENTO", "EUCARISTIA"];
 
 const mezclar = (a, semilla) => { const b = a.slice(); let s = semilla * 9301 + 49297; for (let i = b.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -148,12 +148,12 @@ const EST = [
   {
     t: "El acta de Guanare",
     html: r => `<div class="card gris"><h3>Cómo funciona</h3><ol class="pasos">
-      <li>Lee el texto: ahí están todas las fechas.</li><li>Saca los números que pide la operación y resuélvela.</li><li>Escribe <b>solo el resultado final</b>.</li></ol>
-      <p class="ej">Ejemplo: «años entre la aparición en la choza y la declaración como Patrona» = 1944 − 1652 = <b>292</b>.</p></div>
+      <li>Lee el texto: ahí están todas las fechas.</li><li>Busca los dos años que pide la pregunta y réstalos.</li><li>Escribe <b>solo el número</b>.</li></ol>
+      <p class="ej">Ejemplo: «años entre la declaración como Patrona y la coronación» = 1952 − 1944 = <b>8</b>.</p></div>
       <p class="texto">En 1652 la Virgen se le aparece al cacique Coromoto, de los indios cospes, y le pide que vaya donde los blancos para que le echen agua en la cabeza. Él obedece un tiempo y luego huye a la selva. El 8 de septiembre de ese año ella se le aparece dentro de su choza; él intenta agarrarla y en su mano queda una imagen diminuta. Una culebra lo muerde y, antes de morir, pide el bautismo. En 1944 Pío XII la declara Patrona de Venezuela; en 1952 es coronada, y en 1996 san Juan Pablo II visita Guanare.</p>
-      <p class="preg">Resuelve: ${CORO_P[r]}</p><p class="chico">El mes va como número (enero = 1, febrero = 2…).</p>`,
+      <p class="preg">${CORO_P[r]}</p>`,
     ok: r => [CORO_R[r]],
-    pista: () => "Saca primero cada número por separado (los años que pasaron, el día y el mes) y opera al final."
+    pista: () => "Busca en el texto el año de cada cosa y resta el más grande menos el más pequeño."
   },
   {
     t: "El cuadro",
