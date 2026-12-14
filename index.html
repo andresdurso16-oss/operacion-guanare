@@ -182,22 +182,17 @@ function decir(t, bien) { const m = document.getElementById("msg"); m.textConten
 
 function reglas() {
   reloj.hidden = true;
-  let elegida = null;
   app.innerHTML = `<p class="ceja">Misiones de Adviento 2026 · Dinámica</p><h1>Operación Guanare</h1>
   <div class="card"><h3>Reglas</h3><ol class="pasos">
   <li>Son <b>5 acertijos</b> seguidos. Cada uno explica cómo se resuelve.</li>
-  <li>Cada ruta tiene otro orden y otras respuestas: copiar no sirve.</li>
+  <li>A cada teléfono le toca <b>una ruta al azar</b>, con otro orden y otras respuestas: copiar no sirve.</li>
   <li>Si te equivocas, esperas <b>${ESPERA} segundos</b> para volver a responder.</li>
   <li>Cada pista suma <b>2 minutos</b> a tu tiempo.</li>
   <li>Gana el primero que termine. El cronómetro arranca cuando tocas «Empezar».</li></ol>
   <p class="ej">Ten a mano papel y lápiz.</p></div>
-  <div class="card"><p class="preg">Elige la ruta que te tocó</p><div class="rutas">${[1, 2, 3, 4, 5].map(n => `<button data-r="${n - 1}">${n}</button>`).join("")}</div>
-  <button id="go" disabled>Empezar</button></div>`;
-  document.querySelectorAll(".rutas button").forEach(b => b.onclick = () => {
-    elegida = +b.dataset.r; document.querySelectorAll(".rutas button").forEach(x => x.classList.toggle("sel", x === b));
-    document.getElementById("go").disabled = false;
-  });
-  document.getElementById("go").onclick = () => { st = { ruta: elegida, paso: 0, pistas: 0, inicio: Date.now(), fin: null, vista: [] }; guardar(); estacion(); };
+  <div class="card"><p class="preg">La ruta te toca al azar cuando empiezas.</p>
+  <button id="go">Empezar</button></div>`;
+  document.getElementById("go").onclick = () => { st = { ruta: Math.floor(Math.random() * 5), paso: 0, pistas: 0, inicio: Date.now(), fin: null, vista: [] }; guardar(); estacion(); };
 }
 
 function estacion() {
